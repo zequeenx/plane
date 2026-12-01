@@ -10,6 +10,7 @@
  */
 export const WORK_ITEM_PROPERTY_HIDE_ORDER = [
   "state",
+  "sub_state",
   "priority",
   "assignee",
   "labels",

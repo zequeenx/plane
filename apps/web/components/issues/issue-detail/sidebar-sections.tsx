@@ -7,6 +7,12 @@
 import { observer } from "mobx-react";
 // plane imports
 import {
+  AssigneeOutline,
+  DueDateOutline,
+  PriorityOutline,
+  StartDateOutline,
+  StateOutline,
+  SubWorkItemsOutline,
   CompletedAtOutline,
   CreatedAtOutline,
   CyclesOutline,
@@ -18,7 +24,20 @@ import {
   UserOutline,
 } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
-import { calculateTimeAgo, cn, renderFormattedDate } from "@plane/utils";
+import {
+  calculateTimeAgo,
+  cn,
+  getDate,
+  getIssueDueDateClassName,
+  renderFormattedDate,
+  renderFormattedPayloadDate,
+} from "@plane/utils";
+import { DateSelect } from "@plane/blocks/property-select";
+import { MemberSelect } from "@/components/dropdowns/member/member-select";
+import { PrioritySelect } from "@/components/dropdowns/priority/priority-select";
+import { StateSelect } from "@/components/dropdowns/state/state-select";
+import { useProjectState } from "@/hooks/store/use-project-state";
+import { useUserProfile } from "@/hooks/store/user";
 // components
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
@@ -66,10 +85,16 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
   const {
     issue: { getIssueById },
   } = useIssueDetail();
+  const { getStateById, getSubStateById } = useProjectState();
+  const { data: userProfile } = useUserProfile();
   const { getUserDetails } = useMember();
   // derived values
   const issue = getIssueById(issueId);
   if (!issue) return null;
+
+  const stateDetails = getStateById(issue.state_id);
+  const minDate = getDate(issue.start_date) ?? undefined;
+  const maxDate = getDate(issue.target_date) ?? undefined;
 
   const projectDetails = getProjectById(issue.project_id);
   const createdByDetails = getUserDetails(issue.created_by);
@@ -114,12 +139,98 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
 
       <div className={cn("flex flex-col gap-5", { "opacity-60": disabled })}>
         <IssueDetailSidebarGroup label={t("common.details")}>
-          <SidebarPropertyListItem icon={ParentOutline} label={t("common.sub_state")}>
+          <SidebarPropertyListItem icon={StateOutline} label={t("common.state")}>
+            <StateSelect
+              testId="work-item-state-select"
+              value={issue.state_id}
+              onChange={(val) => {
+                const current = issue.sub_state_id ? getSubStateById(issue.sub_state_id) : undefined;
+                return issueOperations.update(
+                  workspaceSlug,
+                  projectId,
+                  issueId,
+                  current && current.state_id !== val ? { state_id: val, sub_state_id: null } : { state_id: val }
+                );
+              }}
+              projectId={projectId}
+              disabled={disabled}
+              variant="select-ghost-md"
+              tooltip
+            />
+          </SidebarPropertyListItem>
+          <SidebarPropertyListItem icon={SubWorkItemsOutline} label={t("common.sub_state")}>
             <SubStateDropdown
+              variant="select-ghost-md"
               stateId={issue.state_id}
               value={issue.sub_state_id}
               disabled={disabled}
               onChange={(id) => issueOperations.update(workspaceSlug, projectId, issueId, { sub_state_id: id })}
+            />
+          </SidebarPropertyListItem>
+          <SidebarPropertyListItem icon={PriorityOutline} label={t("common.priority")}>
+            <PrioritySelect
+              testId="work-item-priority-select"
+              value={issue.priority}
+              onChange={(val) => issueOperations.update(workspaceSlug, projectId, issueId, { priority: val })}
+              disabled={disabled}
+              className="w-full"
+              variant="select-ghost-md"
+              tooltip
+            />
+          </SidebarPropertyListItem>
+          <SidebarPropertyListItem icon={AssigneeOutline} label={t("common.assignees")}>
+            <MemberSelect
+              testId="work-item-assignee-select"
+              value={issue.assignee_ids ?? []}
+              onChange={(val) => issueOperations.update(workspaceSlug, projectId, issueId, { assignee_ids: val })}
+              disabled={disabled}
+              projectId={projectId}
+              placeholder={t("issue.add.assignee")}
+              multiple
+              variant="select-ghost-md"
+              multipleLabel={(count) => t("issue.assignee_count", { count })}
+              tooltip={{ heading: t("common.assignees") }}
+            />
+          </SidebarPropertyListItem>
+          <SidebarPropertyListItem icon={StartDateOutline} label={t("common.order_by.start_date")}>
+            <DateSelect
+              testId="work-item-start-date-select"
+              placeholder={t("common.order_by.start_date")}
+              value={getDate(issue.start_date) ?? null}
+              onChange={(val) =>
+                issueOperations.update(workspaceSlug, projectId, issueId, {
+                  start_date: val ? renderFormattedPayloadDate(val) : null,
+                })
+              }
+              maxDate={maxDate}
+              disabled={disabled}
+              clearable
+              icon={<StartDateOutline />}
+              weekStartsOn={userProfile?.start_of_the_week}
+              variant="select-ghost-md"
+              showTooltip
+              tooltipHeading={t("common.order_by.start_date")}
+            />
+          </SidebarPropertyListItem>
+          <SidebarPropertyListItem icon={DueDateOutline} label={t("common.order_by.due_date")}>
+            <DateSelect
+              testId="work-item-due-date-select"
+              placeholder={t("common.order_by.due_date")}
+              value={getDate(issue.target_date) ?? null}
+              onChange={(val) =>
+                issueOperations.update(workspaceSlug, projectId, issueId, {
+                  target_date: val ? renderFormattedPayloadDate(val) : null,
+                })
+              }
+              minDate={minDate}
+              disabled={disabled}
+              clearable
+              className={getIssueDueDateClassName(issue.target_date, stateDetails?.group)}
+              icon={<DueDateOutline />}
+              weekStartsOn={userProfile?.start_of_the_week}
+              variant="select-ghost-md"
+              showTooltip
+              tooltipHeading={t("common.order_by.due_date")}
             />
           </SidebarPropertyListItem>
           <SidebarPropertyListItem icon={ParentOutline} label={t("common.parent")}>

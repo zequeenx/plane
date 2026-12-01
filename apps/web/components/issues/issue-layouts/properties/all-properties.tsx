@@ -123,7 +123,7 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
     issue.project_id ? currentActiveEstimateIdByProjectId(issue.project_id) : undefined
   );
   const { getCycleNameById } = useCycle();
-  const { getStateById, getSubStateById } = useProjectState();
+  const { getStateById, getSubStateById, getSubStatesByStateId } = useProjectState();
   const { data: userProfile } = useUserProfile();
   const { isMobile } = usePlatformOS();
   const projectDetails = getProjectById(issue.project_id);
@@ -300,6 +300,32 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
         preview: stateDetails?.name ?? none,
         disabled: isReadOnly,
         editor: ({ onEditorClose }) => renderState(getPropertyEditorProps(onEditorClose)),
+      },
+    });
+  }
+
+  if (isShown("sub_state")) {
+    const selected = issue.sub_state_id ? getSubStateById(issue.sub_state_id) : undefined;
+    const renderSubState = (extra: TPropertyEditorProps) => (
+      <SubStateDropdown
+        stateId={issue.state_id}
+        value={issue.sub_state_id}
+        disabled={isReadOnly}
+        onChange={handleSubState}
+        {...extra}
+      />
+    );
+    entries.push({
+      key: "sub_state",
+      hidePriority: getWorkItemPropertyHidePriority("sub_state"),
+      measureKey: selected?.name,
+      chip: chipShell(renderSubState({})),
+      menuRow: {
+        icon: <SubWorkItemsOutline className="size-4" style={{ color: selected?.color }} />,
+        label: t("common.sub_state"),
+        preview: selected?.name ?? t("common.no_sub_state"),
+        disabled: isReadOnly || !getSubStatesByStateId(issue.state_id).length,
+        editor: ({ onEditorClose }) => renderSubState(getPropertyEditorProps(onEditorClose)),
       },
     });
   }
@@ -698,14 +724,6 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
 
   const customProperties = (
     <>
-      {isShown("sub_state") && (
-        <SubStateDropdown
-          stateId={issue.state_id}
-          value={issue.sub_state_id}
-          disabled={isReadOnly}
-          onChange={handleSubState}
-        />
-      )}
       <WorkItemLayoutAdditionalProperties displayProperties={displayProperties} issue={issue} />
       {confirmationModal}
     </>

@@ -11,7 +11,7 @@ import { useProjectState } from "@/hooks/store/use-project-state";
 import type { TSubStateDropdownBaseProps } from "./base";
 import { SubStateDropdownBase } from "./base";
 
-export type TSubStateDropdownProps = Omit<TSubStateDropdownBaseProps, "getSubStateById" | "subStates"> & {
+export type TSubStateDropdownProps = Omit<TSubStateDropdownBaseProps, "subStates"> & {
   stateId: string | null | undefined;
 };
 

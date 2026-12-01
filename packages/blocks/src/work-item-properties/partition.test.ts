@@ -32,6 +32,14 @@ describe("getWorkItemPropertyHidePriority", () => {
     expect(getWorkItemPropertyHidePriority("link")).toBe(WORK_ITEM_PROPERTY_HIDE_ORDER.length - 1);
   });
 
+  it("keeps the sub-state beside its parent when space is limited", () => {
+    const items = ["state", "sub_state", "priority", "assignee"].map((key) =>
+      item(key, getWorkItemPropertyHidePriority(key), 50)
+    );
+    expect(partition(items, 146).visibleKeys).toEqual(["state", "sub_state"]);
+    expect(partition(items, 100).visibleKeys).toEqual(["state"]);
+  });
+
   it("collapses unknown keys after every known one", () => {
     expect(getWorkItemPropertyHidePriority("something_else")).toBe(WORK_ITEM_PROPERTY_HIDE_ORDER.length);
   });

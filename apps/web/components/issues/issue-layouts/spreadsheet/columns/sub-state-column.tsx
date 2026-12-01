@@ -22,6 +22,8 @@ export const SpreadsheetSubStateColumn: TSpreadsheetColumn = observer(function S
           onChange(issue, { sub_state_id: subStateId }, { changed_property: "sub_state", change_details: subStateId })
         }
         disabled={disabled}
+        className="clickable"
+        variant="table-cell"
         onClose={onClose}
       />
     </div>
