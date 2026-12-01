@@ -28,10 +28,10 @@
     "active_cycle": {
       "label": "활성 주기",
       "progress": "진행",
-      "chart": "버다운 차트",
+      "chart": "번다운 차트",
       "priority_issue": "우선순위 작업 항목",
       "assignees": "담당자",
-      "issue_burndown": "작업 항목 버다운",
+      "issue_burndown": "작업 항목 번다운",
       "ideal": "이상적인",
       "current": "현재",
       "labels": "레이블",
@@ -265,6 +265,117 @@
       "delete": {
         "success": "모듈이 성공적으로 삭제되었습니다",
         "error": "모듈 삭제 실패"
+      }
+    },
+    "fields": {
+      "heading": "필드",
+      "description": "이 모듈의 작업 항목에 사용할 필드를 관리합니다.",
+      "actions": {
+        "add_field": "필드 추가",
+        "create_field": "필드 만들기",
+        "edit_field": "필드 편집",
+        "disable_field": "필드 비활성화",
+        "restore_field": "필드 복원",
+        "delete_field": "필드 삭제"
+      },
+      "table": {
+        "field": "필드",
+        "type": "유형",
+        "actions": "작업"
+      },
+      "empty_state": {
+        "title": "아직 필드가 없습니다",
+        "description": "이 모듈의 작업 항목에 사용할 필드를 관리합니다."
+      },
+      "modal": {
+        "add_title": "필드 추가",
+        "edit_title": "필드 편집",
+        "name_placeholder": "필드 이름",
+        "description_placeholder": "선택적 설명",
+        "type": "유형",
+        "type_aria_label": "필드 유형 선택",
+        "sort_order": "정렬 순서",
+        "sort_order_placeholder": "자동"
+      },
+      "validation": {
+        "sort_order": "정렬 순서는 0 이상의 정수여야 합니다."
+      },
+      "options": {
+        "no_options": "옵션 없음",
+        "add_option": "옵션 추가",
+        "add_option_aria_label": "옵션 값",
+        "delete_option_aria_label": "{option} 삭제",
+        "delete_modal": {
+          "title": "옵션 삭제",
+          "description_prefix": "옵션 삭제",
+          "description_suffix": "이 옵션을 사용하는 기존 작업 항목 값이 제거됩니다."
+        }
+      },
+      "disabled": {
+        "heading": "비활성화된 필드",
+        "description": "필드를 복원하거나 영구 삭제합니다."
+      },
+      "delete_modal": {
+        "title": "필드 삭제",
+        "description_prefix": "영구 삭제",
+        "description_suffix": "이 작업은 취소할 수 없습니다."
+      },
+      "toasts": {
+        "created": {
+          "success": {
+            "title": "Field created",
+            "message": "Field created"
+          },
+          "error": {
+            "message": "Field could not be created. Please try again."
+          }
+        },
+        "updated": {
+          "success": {
+            "title": "Field updated",
+            "message": "Field details have been saved."
+          },
+          "error": {
+            "message": "Field could not be updated. Please try again."
+          }
+        },
+        "disabled": {
+          "success": {
+            "title": "Field disabled",
+            "message": "Field has been moved to disabled fields."
+          },
+          "error": {
+            "message": "Field could not be disabled. Please try again."
+          }
+        },
+        "restored": {
+          "success": {
+            "title": "Field restored",
+            "message": "Field is available on work items again."
+          },
+          "error": {
+            "message": "Field could not be restored. Please try again."
+          }
+        },
+        "deleted": {
+          "success": {
+            "title": "Field deleted",
+            "message": "Field has been permanently deleted."
+          },
+          "error": {
+            "message": "Field could not be deleted. Please try again."
+          }
+        },
+        "option_created": {
+          "error": {
+            "message": "Option could not be added. Please try again."
+          }
+        },
+        "option_deleted": {
+          "error": {
+            "message": "Option could not be deleted. Please try again."
+          }
+        }
       }
     }
   },

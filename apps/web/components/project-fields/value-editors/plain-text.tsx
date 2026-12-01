@@ -1,0 +1,71 @@
+/**
+ * Copyright (c) 2023-present Plane Software, Inc. and contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * See the LICENSE file for details.
+ */
+
+import { useEffect, useRef, useState } from "react";
+import { observer } from "mobx-react";
+// ui
+import { InputField } from "@makeplane/propel/components/input-field";
+// local imports
+import type { TProjectFieldEditorProps } from "./types";
+
+export const ProjectFieldPlainTextEditor = observer(function ProjectFieldPlainTextEditor(
+  props: TProjectFieldEditorProps
+) {
+  const { commitPlainTextOnBlur = false, disabled = false, field, onChange, value } = props;
+  const textValue = typeof value === "string" ? value : "";
+  const [draftValue, setDraftValue] = useState(textValue);
+  const lastAttemptedValueRef = useRef<string | null | undefined>(undefined);
+
+  useEffect(() => {
+    setDraftValue(textValue);
+    lastAttemptedValueRef.current = undefined;
+  }, [textValue]);
+
+  const commitDraftValue = () => {
+    const currentValue = textValue.trim() ? textValue : null;
+    const nextValue = draftValue.trim() ? draftValue : null;
+    if (currentValue === nextValue || lastAttemptedValueRef.current === nextValue) return;
+
+    lastAttemptedValueRef.current = nextValue;
+    onChange(field.id, nextValue);
+    setDraftValue(textValue);
+  };
+
+  if (commitPlainTextOnBlur) {
+    return (
+      <InputField
+        size="lg"
+        orientation="vertical"
+        value={draftValue}
+        onChange={(event) => {
+          lastAttemptedValueRef.current = undefined;
+          setDraftValue(event.target.value);
+        }}
+        onBlur={commitDraftValue}
+        onKeyDown={(event) => {
+          if (event.key !== "Enter") return;
+
+          event.preventDefault();
+          commitDraftValue();
+          event.currentTarget.blur();
+        }}
+        disabled={disabled}
+        placeholder={field.name}
+      />
+    );
+  }
+
+  return (
+    <InputField
+      size="lg"
+      orientation="vertical"
+      value={textValue}
+      onChange={(event) => onChange(field.id, event.target.value.trim() ? event.target.value : null)}
+      disabled={disabled}
+      placeholder={field.name}
+    />
+  );
+});

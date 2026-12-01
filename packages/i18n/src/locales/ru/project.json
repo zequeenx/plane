@@ -103,11 +103,11 @@
     "empty_state": {
       "general": {
         "title": "Организуйте работу в циклах",
-        "description": "Разбивайте работу на временные интервалы, устанавливайте сроки и отслеживайте прогресс команды.",
+        "description": "Разбивайте работу на временные интервалы, отталкивайтесь от сроков и отслеживайте прогресс команды.",
         "primary_button": {
           "text": "Создать первый цикл",
           "comic": {
-            "title": "Циклы - повторяющиеся временные интервалы",
+            "title": "Циклы — повторяющиеся временные интервалы",
             "description": "Спринт, итерация или любой другой термин для еженедельного/двухнедельного планирования."
           }
         }
@@ -140,7 +140,7 @@
     "empty_state": {
       "general": {
         "title": "Сохраняйте фильтры в виде представлений. Создавайте неограниченное количество вариантов",
-        "description": "Представления - это сохранённые наборы фильтров для быстрого доступа. Все участники проекта видят созданные представления и могут выбирать подходящие.",
+        "description": "Представления — это сохранённые наборы фильтров для быстрого доступа. Все участники проекта видят созданные представления и могут выбирать подходящие.",
         "primary_button": {
           "text": "Создать первое представление",
           "comic": {
@@ -195,7 +195,7 @@
         "primary_button": {
           "text": "Создать первый рабочий элемент",
           "comic": {
-            "title": "Рабочие элементы - строительные блоки Plane",
+            "title": "Рабочие элементы — строительные блоки Plane",
             "description": "Примеры рабочих элементов: редизайн интерфейса, ребрендинг компании или запуск новой системы."
           }
         }
@@ -266,13 +266,124 @@
         "success": "Модуль успешно удалён",
         "error": "Ошибка удаления модуля"
       }
+    },
+    "fields": {
+      "heading": "Fields",
+      "description": "Управляйте полями рабочих элементов этого модуля.",
+      "actions": {
+        "add_field": "Add field",
+        "create_field": "Create field",
+        "edit_field": "Edit field",
+        "disable_field": "Disable field",
+        "restore_field": "Restore field",
+        "delete_field": "Delete field"
+      },
+      "table": {
+        "field": "Field",
+        "type": "Type",
+        "actions": "Actions"
+      },
+      "empty_state": {
+        "title": "No fields yet",
+        "description": "Управляйте полями рабочих элементов этого модуля."
+      },
+      "modal": {
+        "add_title": "Add field",
+        "edit_title": "Edit field",
+        "name_placeholder": "Field name",
+        "description_placeholder": "Optional description",
+        "type": "Type",
+        "type_aria_label": "Select field type",
+        "sort_order": "Sort order",
+        "sort_order_placeholder": "Auto"
+      },
+      "validation": {
+        "sort_order": "Sort order must be a whole number greater than or equal to 0."
+      },
+      "options": {
+        "no_options": "No options",
+        "add_option": "Add option",
+        "add_option_aria_label": "Option value",
+        "delete_option_aria_label": "Delete {option}",
+        "delete_modal": {
+          "title": "Delete option",
+          "description_prefix": "Delete option",
+          "description_suffix": "Existing work item values using this option will be removed."
+        }
+      },
+      "disabled": {
+        "heading": "Disabled fields",
+        "description": "Restore fields or delete them permanently."
+      },
+      "delete_modal": {
+        "title": "Delete field",
+        "description_prefix": "Permanently delete",
+        "description_suffix": "This cannot be undone."
+      },
+      "toasts": {
+        "created": {
+          "success": {
+            "title": "Field created",
+            "message": "Field created"
+          },
+          "error": {
+            "message": "Field could not be created. Please try again."
+          }
+        },
+        "updated": {
+          "success": {
+            "title": "Field updated",
+            "message": "Field details have been saved."
+          },
+          "error": {
+            "message": "Field could not be updated. Please try again."
+          }
+        },
+        "disabled": {
+          "success": {
+            "title": "Field disabled",
+            "message": "Field has been moved to disabled fields."
+          },
+          "error": {
+            "message": "Field could not be disabled. Please try again."
+          }
+        },
+        "restored": {
+          "success": {
+            "title": "Field restored",
+            "message": "Field is available on work items again."
+          },
+          "error": {
+            "message": "Field could not be restored. Please try again."
+          }
+        },
+        "deleted": {
+          "success": {
+            "title": "Field deleted",
+            "message": "Field has been permanently deleted."
+          },
+          "error": {
+            "message": "Field could not be deleted. Please try again."
+          }
+        },
+        "option_created": {
+          "error": {
+            "message": "Option could not be added. Please try again."
+          }
+        },
+        "option_deleted": {
+          "error": {
+            "message": "Option could not be deleted. Please try again."
+          }
+        }
+      }
     }
   },
   "project_page": {
     "empty_state": {
       "general": {
         "title": "Создавайте заметки, документы или базу знаний. Используйте Galileo, ИИ-помощник Plane.",
-        "description": "Страницы - пространство для организации мыслей в Plane. Делайте заметки, форматируйте текст, встраивайте рабочие элементы, используйте компоненты. Для быстрого создания документов используйте Galileo через горячие клавиши или кнопку.",
+        "description": "Страницы — пространство для организации мыслей в Plane. Делайте заметки, форматируйте текст, встраивайте рабочие элементы, используйте компоненты. Для быстрого создания документов используйте Galileo через горячие клавиши или кнопку.",
         "primary_button": {
           "text": "Создать первую страницу"
         }
@@ -308,28 +419,28 @@
       },
       "cycle": {
         "title": "Циклы отключены для этого проекта",
-        "description": "Разбивайте работу на временные интервалы, устанавливайте сроки и отслеживайте прогресс команды. Включите функцию циклов в настройках проекта.",
+        "description": "Разбивайте работу на временные интервалы, отталкивайтесь от сроков и отслеживайте прогресс команды. Включите функцию циклов в настройках проекта.",
         "primary_button": {
           "text": "Управление функциями"
         }
       },
       "module": {
         "title": "Модули отключены для проекта",
-        "description": "Модули - основные компоненты вашего проекта. Включите их в настройках проекта.",
+        "description": "Модули — основные компоненты вашего проекта. Включите их в настройках проекта.",
         "primary_button": {
           "text": "Управление функциями"
         }
       },
       "page": {
         "title": "Страницы отключены для проекта",
-        "description": "Страницы - основные компоненты вашего проекта. Включите их в настройках проекта.",
+        "description": "Страницы — основные компоненты вашего проекта. Включите их в настройках проекта.",
         "primary_button": {
           "text": "Управление функциями"
         }
       },
       "view": {
         "title": "Представления отключены для проекта",
-        "description": "Представления - основные компоненты вашего проекта. Включите их в настройках проекта.",
+        "description": "Представления — основные компоненты вашего проекта. Включите их в настройках проекта.",
         "primary_button": {
           "text": "Управление функциями"
         }

@@ -6,6 +6,6 @@ export default defineConfig({
   plugins: [tsconfigPaths({ projects: [path.resolve(__dirname, "tsconfig.json")] })],
   test: {
     environment: "node",
-    include: ["core/**/*.test.{ts,tsx}"],
+    include: ["**/*.test.{ts,tsx}"],
   },
 });

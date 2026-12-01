@@ -266,6 +266,117 @@
         "success": "Módulo eliminado exitosamente",
         "error": "Error al eliminar el módulo"
       }
+    },
+    "fields": {
+      "heading": "Campos",
+      "description": "Gestiona los campos de los elementos de trabajo de este módulo.",
+      "actions": {
+        "add_field": "Añadir campo",
+        "create_field": "Crear campo",
+        "edit_field": "Editar campo",
+        "disable_field": "Desactivar campo",
+        "restore_field": "Restaurar campo",
+        "delete_field": "Eliminar campo"
+      },
+      "table": {
+        "field": "Campo",
+        "type": "Tipo",
+        "actions": "Acciones"
+      },
+      "empty_state": {
+        "title": "Aún no hay campos",
+        "description": "Gestiona los campos de los elementos de trabajo de este módulo."
+      },
+      "modal": {
+        "add_title": "Añadir campo",
+        "edit_title": "Editar campo",
+        "name_placeholder": "Nombre del campo",
+        "description_placeholder": "Descripción opcional",
+        "type": "Tipo",
+        "type_aria_label": "Seleccionar tipo de campo",
+        "sort_order": "Orden",
+        "sort_order_placeholder": "Automático"
+      },
+      "validation": {
+        "sort_order": "El orden debe ser un número entero mayor o igual que 0."
+      },
+      "options": {
+        "no_options": "Sin opciones",
+        "add_option": "Añadir opción",
+        "add_option_aria_label": "Valor de la opción",
+        "delete_option_aria_label": "Eliminar {option}",
+        "delete_modal": {
+          "title": "Eliminar opción",
+          "description_prefix": "Eliminar opción",
+          "description_suffix": "Se eliminarán los valores existentes de elementos de trabajo que usen esta opción."
+        }
+      },
+      "disabled": {
+        "heading": "Campos desactivados",
+        "description": "Restaura campos o elimínalos permanentemente."
+      },
+      "delete_modal": {
+        "title": "Eliminar campo",
+        "description_prefix": "Eliminar permanentemente",
+        "description_suffix": "Esto no se puede deshacer."
+      },
+      "toasts": {
+        "created": {
+          "success": {
+            "title": "Field created",
+            "message": "Field created"
+          },
+          "error": {
+            "message": "Field could not be created. Please try again."
+          }
+        },
+        "updated": {
+          "success": {
+            "title": "Field updated",
+            "message": "Field details have been saved."
+          },
+          "error": {
+            "message": "Field could not be updated. Please try again."
+          }
+        },
+        "disabled": {
+          "success": {
+            "title": "Field disabled",
+            "message": "Field has been moved to disabled fields."
+          },
+          "error": {
+            "message": "Field could not be disabled. Please try again."
+          }
+        },
+        "restored": {
+          "success": {
+            "title": "Field restored",
+            "message": "Field is available on work items again."
+          },
+          "error": {
+            "message": "Field could not be restored. Please try again."
+          }
+        },
+        "deleted": {
+          "success": {
+            "title": "Field deleted",
+            "message": "Field has been permanently deleted."
+          },
+          "error": {
+            "message": "Field could not be deleted. Please try again."
+          }
+        },
+        "option_created": {
+          "error": {
+            "message": "Option could not be added. Please try again."
+          }
+        },
+        "option_deleted": {
+          "error": {
+            "message": "Option could not be deleted. Please try again."
+          }
+        }
+      }
     }
   },
   "project_page": {

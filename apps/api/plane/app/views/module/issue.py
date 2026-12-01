@@ -312,6 +312,8 @@ class ModuleIssueViewSet(BaseViewSet):
         if not issues:
             return Response({"error": "Issues are required"}, status=status.HTTP_400_BAD_REQUEST)
         project = Project.objects.get(pk=project_id)
+        # The URL module must belong to the URL workspace + project (404 otherwise).
+        Module.objects.get(pk=module_id, project_id=project_id, workspace__slug=slug)
         # Scope to workspace+project to prevent cross-tenant IDOR
         issues = list(
             Issue.issue_objects.filter(
@@ -358,6 +360,8 @@ class ModuleIssueViewSet(BaseViewSet):
         modules = request.data.get("modules", [])
         removed_modules = request.data.get("removed_modules", [])
         project = Project.objects.get(pk=project_id)
+        # The URL issue must belong to the URL workspace + project (404 otherwise).
+        Issue.objects.get(pk=issue_id, project_id=project_id, workspace__slug=slug)
         requested_module_ids = {str(module_id) for module_id in modules + removed_modules}
         confirmation = self.module_field_value_cleanup_confirmed(request)
 
@@ -456,6 +460,10 @@ class ModuleIssueViewSet(BaseViewSet):
             module_id=module_id,
             issue_id=issue_id,
         )
+        existing = module_issue.select_related("module").first()
+        # Already removed (e.g. a repeated delete): nothing to do
+        if existing is None:
+            return Response(status=status.HTTP_204_NO_CONTENT)
         confirmation = self.module_field_value_cleanup_confirmed(request)
         if (
             ModuleIssueFieldValueService.has_values_for_issue_module(issue_id=issue_id, module_id=module_id)
@@ -463,10 +471,6 @@ class ModuleIssueViewSet(BaseViewSet):
         ):
             return self.module_field_value_cleanup_error_response()
 
-        module_issue_instance = module_issue.first()
-        module_name = (
-            module_issue_instance.module.name if module_issue_instance and module_issue_instance.module else None
-        )
         with transaction.atomic():
             ModuleIssueFieldValueService.delete_values_for_issue_module(issue_id=issue_id, module_id=module_id)
             module_issue.delete()
@@ -476,7 +480,7 @@ class ModuleIssueViewSet(BaseViewSet):
             actor_id=str(request.user.id),
             issue_id=str(issue_id),
             project_id=str(project_id),
-            current_instance=json.dumps({"module_name": module_name}),
+            current_instance=json.dumps({"module_name": existing.module.name}),
             epoch=int(timezone.now().timestamp()),
             notification=True,
             origin=base_host(request=request, is_app=True),

@@ -19,9 +19,9 @@
     "start_date": "開始日",
     "end_date": "終了日",
     "in_your_timezone": "あなたのタイムゾーン",
-    "transfer_work_items": "作業項目を転送 {count}",
+    "transfer_work_items": "{count}件の作業項目を転送",
     "transfer": {
-      "no_cycles_available": "作業アイテムを転送できる他のサイクルがありません。"
+      "no_cycles_available": "作業項目を転送できる他のサイクルがありません。"
     },
     "date_range": "日付範囲",
     "add_date": "日付を追加",
@@ -35,8 +35,8 @@
       "ideal": "理想",
       "current": "現在",
       "labels": "ラベル",
-      "trailing": "遅れ",
-      "leading": "リード"
+      "trailing": "遅延",
+      "leading": "先行"
     },
     "upcoming_cycle": {
       "label": "今後のサイクル"
@@ -144,13 +144,13 @@
         "primary_button": {
           "text": "最初のビューを作成",
           "comic": {
-            "title": "ビューは作業項目のプロパティの上で機能します。",
+            "title": "ビューは作業項目のプロパティを基に機能します。",
             "description": "ここから、必要に応じて多くのプロパティやフィルターを使用してビューを作成できます。"
           }
         },
         "filter": {
           "title": "一致するビューがありません",
-          "description": "検索条件に一致するビューがありません。\n 代わりに新しいビューを作成してください。"
+          "description": "検索条件に一致するビューがありません。\n代わりに新しいビューを作成してください。"
         }
       },
       "no_archived_issues": {
@@ -184,7 +184,7 @@
     },
     "delete_view": {
       "title": "このビューを削除してもよろしいですか？",
-      "content": "確認すると、このビューに選択したすべてのソート、フィルター、表示オプション + レイアウトが復元不可能な形で完全に削除されます。"
+      "content": "削除すると、このビューの並べ替え、フィルター、表示オプション、レイアウトがすべて完全に削除されます。この操作は元に戻せません。"
     }
   },
   "project_issues": {
@@ -266,6 +266,117 @@
         "success": "モジュールが正常に削除されました",
         "error": "モジュールを削除できませんでした"
       }
+    },
+    "fields": {
+      "heading": "フィールド",
+      "description": "このモジュールの作業項目に使用するフィールドを管理します。",
+      "actions": {
+        "add_field": "フィールドを追加",
+        "create_field": "フィールドを作成",
+        "edit_field": "フィールドを編集",
+        "disable_field": "フィールドを無効化",
+        "restore_field": "フィールドを復元",
+        "delete_field": "フィールドを削除"
+      },
+      "table": {
+        "field": "フィールド",
+        "type": "タイプ",
+        "actions": "操作"
+      },
+      "empty_state": {
+        "title": "フィールドはまだありません",
+        "description": "このモジュールの作業項目に使用するフィールドを管理します。"
+      },
+      "modal": {
+        "add_title": "フィールドを追加",
+        "edit_title": "フィールドを編集",
+        "name_placeholder": "フィールド名",
+        "description_placeholder": "任意の説明",
+        "type": "タイプ",
+        "type_aria_label": "フィールドタイプを選択",
+        "sort_order": "並び順",
+        "sort_order_placeholder": "自動"
+      },
+      "validation": {
+        "sort_order": "並び順は 0 以上の整数である必要があります。"
+      },
+      "options": {
+        "no_options": "オプションなし",
+        "add_option": "オプションを追加",
+        "add_option_aria_label": "オプション値",
+        "delete_option_aria_label": "{option}を削除",
+        "delete_modal": {
+          "title": "オプションを削除",
+          "description_prefix": "オプションを削除",
+          "description_suffix": "このオプションを使用している既存の作業項目の値は削除されます。"
+        }
+      },
+      "disabled": {
+        "heading": "無効なフィールド",
+        "description": "フィールドを復元するか、完全に削除します。"
+      },
+      "delete_modal": {
+        "title": "フィールドを削除",
+        "description_prefix": "完全に削除",
+        "description_suffix": "この操作は元に戻せません。"
+      },
+      "toasts": {
+        "created": {
+          "success": {
+            "title": "Field created",
+            "message": "Field created"
+          },
+          "error": {
+            "message": "Field could not be created. Please try again."
+          }
+        },
+        "updated": {
+          "success": {
+            "title": "Field updated",
+            "message": "Field details have been saved."
+          },
+          "error": {
+            "message": "Field could not be updated. Please try again."
+          }
+        },
+        "disabled": {
+          "success": {
+            "title": "Field disabled",
+            "message": "Field has been moved to disabled fields."
+          },
+          "error": {
+            "message": "Field could not be disabled. Please try again."
+          }
+        },
+        "restored": {
+          "success": {
+            "title": "Field restored",
+            "message": "Field is available on work items again."
+          },
+          "error": {
+            "message": "Field could not be restored. Please try again."
+          }
+        },
+        "deleted": {
+          "success": {
+            "title": "Field deleted",
+            "message": "Field has been permanently deleted."
+          },
+          "error": {
+            "message": "Field could not be deleted. Please try again."
+          }
+        },
+        "option_created": {
+          "error": {
+            "message": "Option could not be added. Please try again."
+          }
+        },
+        "option_deleted": {
+          "error": {
+            "message": "Option could not be deleted. Please try again."
+          }
+        }
+      }
     }
   },
   "project_page": {
@@ -279,7 +390,7 @@
       },
       "private": {
         "title": "プライベートページがまだありません",
-        "description": "プライベートな考えをここに保存しましょう。共有する準備ができたら、チームはクリック一つで共有できます。",
+        "description": "個人的なメモをここに保存できます。共有する準備ができたら、ワンクリックでチームに共有できます。",
         "primary_button": {
           "text": "最初のページを作成"
         }

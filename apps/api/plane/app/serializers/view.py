@@ -60,12 +60,15 @@ class IssueViewSerializer(DynamicBaseSerializer):
     class Meta:
         model = IssueView
         fields = "__all__"
+        # Audit fields are set server-side by BaseModel.save().
         read_only_fields = [
             "workspace",
             "project",
             "query",
             "owned_by",
             "is_locked",
+            "created_by",
+            "updated_by",
         ]
 
     def validate(self, attrs):
